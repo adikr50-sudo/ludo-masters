@@ -81,7 +81,7 @@ test('app icon is a valid scalable SVG asset', () => {
 });
 
 test('each player has an individual dice control and turn-gated activation', () => { for (const seat of [0,1,2,3]) assert.match(html, new RegExp('data-player-roll="'+seat+'"')); assert.match(game, /dieValues\[players\[turn\]\.seat\]=dice/); assert.match(game, /b\.disabled=idx<0\|\|!active\|\|waiting\|\|gameOver\|\|players\[idx\]\.cpu/); });
-test('game screen uses the white and blue player-card layout', () => { assert.match(html, /--bg:#f4f8ff/); assert.match(html, /player-dice-grid/); });
+test('game screen uses the white and blue player-card layout', () => { assert.match(html, /--blue:#2476d3/); assert.match(html, /player-dice-grid/); assert.match(html, /bottom-nav/); assert.match(html, /id="settings"/); });
 
 test('four distinct full-body character illustrations are embedded for player seats', () => {
   for (const seat of [0,1,2,3]) assert.match(html, new RegExp('aria-label="(?:Red|Blue|Yellow|Green) player character"'));
@@ -106,9 +106,9 @@ test('CPU no-legal-move result updates the visible turn status', () => {
 
 test('manifest and browser theme colors match the white-blue game interface', () => {
   const manifest = JSON.parse(fs.readFileSync('www/manifest.webmanifest', 'utf8'));
-  assert.equal(manifest.theme_color, '#eaf3ff');
-  assert.equal(manifest.background_color, '#eaf3ff');
-  assert.match(html, /name="theme-color" content="#eaf3ff"/);
+  assert.equal(manifest.theme_color, '#edf5ff');
+  assert.equal(manifest.background_color, '#edf5ff');
+  assert.match(html, /name="theme-color" content="#edf5ff"/);
 });
 test('service worker cache version is bumped for the updated interface', () => {
   const worker = fs.readFileSync('www/sw.js', 'utf8');
