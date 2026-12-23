@@ -8,9 +8,12 @@ function centre(x,y){return [x*40+20,y*40+20]}
 function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[0,0],[9,0],[9,9],[0,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[7,6],[8,7],[7,8],[6,7]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[7,k]:pi===1?[14-k,7]:pi===2?[7,14-k]:[k,7]}return route[(starts[pi]+t.pos)%52]}
 function draw(){
 svg.innerHTML='';
-cell(0,0,15,15,'#f7f3e9');
+const defs=el('defs',{});
+colors.forEach((c,i)=>{const g=el('linearGradient',{id:'home'+i,x1:'0',y1:'0',x2:'1',y2:'1'},defs);el('stop',{offset:'0%','stop-color':c,'stop-opacity':'1'},g);el('stop',{offset:'100%','stop-color':c,'stop-opacity':'.68'},g);const t=el('radialGradient',{id:'token'+i,cx:'30%',cy:'22%',r:'78%'},defs);el('stop',{offset:'0%','stop-color':'#ffffff'},t);el('stop',{offset:'22%','stop-color':c},t);el('stop',{offset:'100%','stop-color':c},t)});
+const shadow=el('filter',{id:'tokenShadow',x:'-40%',y:'-40%',width:'180%',height:'190%'},defs);el('feGaussianBlur',{stdDeviation:'2'},shadow);
+cell(0,0,15,15,'#f7faff');
 let homes=[[0,0],[9,0],[9,9],[0,9]];
-homes.forEach(([x,y],i)=>{cell(x,y,6,6,colors[i]);cell(x+1,y+1,4,4,'#fff8e9')});
+homes.forEach(([x,y],i)=>{cell(x,y,6,6,'url(#home'+i+')');cell(x+1,y+1,4,4,'#ffffff')});
 route.forEach((p,i)=>cell(p[0],p[1],1,1,safe.includes(i)?'#f7df9c':'#fff'));
 for(let p=0;p<4;p++)for(let step=1;step<=6;step++){
  let x=p===0?7:p===1?14-step:p===2?7:step;
@@ -37,8 +40,8 @@ pieces.forEach(piece=>{
   let off=offsets[slot%offsets.length];x+=off[0];y+=off[1];
  }
  let g=el('g',{style:'cursor:pointer'});
- el('circle',{cx:x,cy:y+1,r:13,fill:'#0006'},g);
- el('circle',{cx:x,cy:y-1,r:11.5,fill:colors[seat],stroke:'#fff','stroke-width':2},g);
+ el('circle',{cx:x,cy:y+1,r:13.5,fill:'#0003'},g);
+ el('circle',{cx:x,cy:y-1,r:11.5,fill:'url(#token'+seat+')',stroke:'#fff','stroke-width':2.8},g);
  el('path',{d:'M '+(x-5)+' '+(y-6)+' Q '+x+' '+(y-12)+' '+(x+5)+' '+(y-6),fill:'none',stroke:'#fff9','stroke-width':2,'stroke-linecap':'round'},g);
  el('text',{x,y:y+4,'text-anchor':'middle','font-size':9,'font-weight':900,fill:seat===2?'#493300':'#fff'},g).textContent=String(ti+1);
  if(waiting&&pi===turn&&canMove(pi,ti))el('circle',{cx:x,cy:y-1,r:17,fill:'none',stroke:'#f5d47b','stroke-width':3.5,'stroke-dasharray':'4 3'},g);
