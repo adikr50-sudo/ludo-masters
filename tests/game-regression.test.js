@@ -7,7 +7,7 @@ const html = fs.readFileSync('www/index.html', 'utf8');
 
 test('every JavaScript DOM lookup exists in the game page', () => {
   const ids = [...game.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
-  for (const id of ids) assert.match(html, new RegExp('id=["\\']' + id + '["\\']'), 'Missing DOM element: ' + id);
+  for (const id of ids) assert.match(html, new RegExp(`id=["']${id}["']`), 'Missing DOM element: ' + id);
 });
 
 test('game supports 2, 3 and 4 player seat configurations', () => {
@@ -50,7 +50,7 @@ test('winner is declared only after all four tokens reach home', () => {
 test('CPU mode and sound controls are wired into the interface', () => {
   assert.match(game, /cpuMove\(\)/);
   assert.match(html, /id="cpu"/);
-  assert.match(game, /getElementById\\('sound'\\)/);
+  assert.match(game, /getElementById\('sound'\)/);
 });
 
 test('page loads the game script and contains the board and dice controls', () => {
