@@ -112,9 +112,11 @@ test('manifest and browser theme colors match the white-blue game interface', ()
 });
 test('service worker cache version is bumped for the updated interface', () => {
   const worker = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(worker, /ludo-masters-shell-v4/);
+  assert.match(worker, /ludo-masters-shell-v5/);
 });
 
 test('locked 3D gold logo appears in header, opening screen and app icon', () => { const logo=fs.readFileSync('www/icons/logo.svg','utf8'); const icon=fs.readFileSync('www/icons/icon.svg','utf8'); assert.match(logo,/LUDO/); assert.match(logo,/MASTERS/); assert.match(html,/src="icons\/logo\.svg"/); assert.match(icon,/MASTERS/); assert.match(fs.readFileSync('www/sw.js','utf8'),/icons\/logo\.svg/); });
 
 test('local profile stats, match history and favorite player controls are persisted', () => { assert.match(game,/localStorage\.getItem\(STORE/); assert.match(game,/saved\.history\.unshift/); assert.match(game,/data-favorite-seat/); assert.match(html,/id="navExtra"/); });
+
+test('sound volume control is persisted and applied to sound effects', () => { assert.match(html,/id="volume"/); assert.match(game,/saved\.volume=Number\(e\.target\.value\)/); assert.match(game,/saved\.volume\)\/100/); });
