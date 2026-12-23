@@ -12,7 +12,7 @@
 body{min-height:100dvh;background:radial-gradient(ellipse at 50% -12%,#cfe5ff 0,#edf5ff 40%,#f9fbff 76%,#fff 100%);display:flex;justify-content:center}
 button{font:inherit}.app{width:min(100%,560px);min-height:100dvh;padding:12px 13px 94px;display:flex;flex-direction:column;gap:11px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px}
-.brand-wrap{display:flex;align-items:center;gap:9px;min-width:0}.crown{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:linear-gradient(145deg,#fff,#dcecff);box-shadow:0 4px 12px #2465a52a;border:1px solid #c9def7;display:grid;place-items:center;color:#e5aa23}
+.brand-wrap{display:flex;align-items:center;gap:9px;min-width:0}.brand-logo{width:56px;height:56px;flex:0 0 56px;object-fit:contain;border-radius:15px;filter:drop-shadow(0 4px 7px #123d7938)}.opening-logo{display:block;width:min(68%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 8px 14px #123d7938)}
 .brand{font-size:21px;line-height:1;font-weight:1000;letter-spacing:1.2px;color:#1456a4;text-shadow:0 1px #fff}.tagline{font-size:9px;font-weight:900;letter-spacing:2px;color:#7894b5;margin-top:5px}
 .top-actions{display:flex;align-items:center;gap:7px}.coin-pill,.icon-btn{height:39px;border:1px solid #d3e4f7;border-radius:13px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 4px 10px #285a8d12;display:flex;align-items:center;justify-content:center}
 .coin-pill{padding:0 10px;gap:5px;font-size:12px;font-weight:900;color:#2862a2}.coin{color:#efb72d;font-size:17px}.icon-btn{width:39px;font-size:18px;color:#2766aa;cursor:pointer}
@@ -35,7 +35,7 @@ button{font:inherit}.app{width:min(100%,560px);min-height:100dvh;padding:12px 13
 .nav-btn{border:0;background:transparent;border-radius:13px;padding:5px 2px 3px;color:#91a3b9;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:850;cursor:pointer}.nav-btn .nav-icon{font-size:19px;line-height:1.1}.nav-btn.active{color:#1d65b3;background:#edf5ff}
 .overlay{position:fixed;inset:0;background:#102d50b8;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;z-index:8}.dialog{width:min(100%,390px);padding:23px 20px;border:1px solid #d2e4f8;border-radius:25px;text-align:center;background:linear-gradient(145deg,#fff,#eff6ff);box-shadow:0 24px 70px #09264c45}.dialog h2{margin:0 0 8px;color:#1558a5;letter-spacing:1px;font-size:21px}.dialog p{font-size:13px;color:#7187a1;line-height:1.45}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}.hide{display:none!important}.hint{font-size:10px;color:#7d93ae}.legacy-roll,#players{display:none!important}
 @keyframes diceRoll{0%{transform:rotate(0) scale(1)}20%{transform:rotate(-18deg) scale(1.08)}45%{transform:rotate(20deg) scale(1.12)}70%{transform:rotate(-12deg) scale(1.06)}100%{transform:rotate(0) scale(1)}}.player-die.rolling{animation:diceRoll .48s ease-out}
-@media(max-width:370px){.app{padding-left:9px;padding-right:9px;gap:8px}.brand{font-size:18px}.crown{width:37px;height:37px;flex-basis:37px}.player-card{padding:6px}.player-avatar{width:36px;height:43px;flex-basis:36px}.player-info small{padding-left:41px}.player-die{width:43px;height:43px;flex-basis:43px}.board-shell{padding:6px}}
+@media(max-width:370px){.app{padding-left:9px;padding-right:9px;gap:8px}.brand{font-size:18px}.brand-logo{width:48px;height:48px;flex-basis:48px}.player-card{padding:6px}.player-avatar{width:36px;height:43px;flex-basis:36px}.player-info small{padding-left:41px}.player-die{width:43px;height:43px;flex-basis:43px}.board-shell{padding:6px}}
 @media(min-height:850px){.app{gap:13px;padding-top:16px}.board-wrap{max-height:min(100vw,540px)}}
 </style>
 </head>
@@ -43,7 +43,7 @@ button{font:inherit}.app{width:min(100%,560px);min-height:100dvh;padding:12px 13
 <main class="app">
 <header class="top">
  <div class="brand-wrap">
-  <div class="crown" aria-hidden="true"><svg viewBox="0 0 40 40" width="29" height="29"><path d="M5 12l8 7 7-12 7 12 8-7-4 19H9z" fill="#f2bf38" stroke="#c58b12" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 27h20" stroke="#fff1b9" stroke-width="2"/><circle cx="5" cy="11" r="2.5" fill="#4b91e8"/><circle cx="20" cy="6" r="2.5" fill="#4b91e8"/><circle cx="35" cy="11" r="2.5" fill="#4b91e8"/></svg></div>
+  <img class="brand-logo" src="icons/logo.svg" alt="LUDO MASTERS 3D Gold Premium logo">
   <div><div class="brand">LUDO MASTERS</div><div class="tagline">ROLL • MOVE • CONQUER</div></div>
  </div>
  <div class="top-actions"><div class="coin-pill"><span class="coin">●</span><span id="coinCount">1,250</span></div><button class="icon-btn" id="settings" aria-label="Settings">⚙</button><button class="icon-btn" id="topSound" aria-label="Sound">🔊</button></div>
@@ -67,7 +67,7 @@ button{font:inherit}.app{width:min(100%,560px);min-height:100dvh;padding:12px 13
 <button class="nav-btn" data-nav="Favorites"><span class="nav-icon">♡</span>Favorites</button>
 <button class="nav-btn" data-nav="Profile"><span class="nav-icon">♙</span>Profile</button>
 </nav>
-<div class="overlay" id="setup"><div class="dialog"><h2>♛ LUDO MASTERS</h2><p>Choose how many players will join the royal board.</p><div class="choices"><button class="btn" data-count="2">2 Players</button><button class="btn" data-count="3">3 Players</button><button class="btn" data-count="4">4 Players</button></div><button class="btn primary" id="cpu">Play vs CPU</button></div></div>
+<div class="overlay" id="setup"><div class="dialog"><img class="opening-logo" src="icons/logo.svg" alt="LUDO MASTERS 3D Gold Premium logo"><h2>Choose Your Match</h2><p>Choose how many players will join the royal board.</p><div class="choices"><button class="btn" data-count="2">2 Players</button><button class="btn" data-count="3">3 Players</button><button class="btn" data-count="4">4 Players</button></div><button class="btn primary" id="cpu">Play vs CPU</button></div></div>
 <div class="overlay hide" id="winner"><div class="dialog"><h2 id="winTitle">Winner!</h2><p>All four tokens reached home.</p><button class="btn primary" id="again">Play again</button></div></div>
 <div class="overlay hide" id="settingsPanel"><div class="dialog"><h2>Game Settings</h2><p>Manage your game preferences.</p><button class="btn" id="settingsSound">🔊 Sound: On / Off</button><p class="hint">Game progress is played locally on this device.</p><button class="btn primary" id="closeSettings">Done</button></div></div>
 <div class="overlay hide" id="navPanel"><div class="dialog"><h2 id="navTitle">Home</h2><p id="navDescription">Your Ludo game.</p><button class="btn primary" id="closeNav">Back to Game</button></div></div>
