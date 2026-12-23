@@ -23,6 +23,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Add Android SDK tools to PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Accept Android SDK licences
         run: yes | sdkmanager --licenses
       - name: Install Android SDK packages
