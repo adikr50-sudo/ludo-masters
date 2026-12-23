@@ -95,7 +95,7 @@ test('active player own die animates instead of hidden legacy die', () => {
   assert.match(html, /\.player-die\.rolling/);
 });
 test('new game selection is shown on first launch', () => {
-  assert.match(game, /start\(4,false\);document\.getElementById\('setup'\)\.classList\.remove\('hide'\)/);
+  assert.match(game, /start\(4,false,false\);document\.getElementById\('setup'\)\.classList\.remove\('hide'\)/);
 });
 test('human three-six cancellation refreshes disabled dice state', () => {
   assert.match(game, /waiting=false;rollBtn\.disabled=true;render\(\);setTimeout\(next,850\)/);
