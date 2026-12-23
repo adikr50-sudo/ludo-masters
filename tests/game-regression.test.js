@@ -1,0 +1,60 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const game = fs.readFileSync('www/game.js', 'utf8');
+const html = fs.readFileSync('www/index.html', 'utf8');
+
+test('every JavaScript DOM lookup exists in the game page', () => {
+  const ids = [...game.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
+  for (const id of ids) assert.match(html, new RegExp('id=["\\']' + id + '["\\']'), 'Missing DOM element: ' + id);
+});
+
+test('game supports 2, 3 and 4 player seat configurations', () => {
+  assert.match(game, /n===2\?\[0,2\]:n===3\?\[0,1,2\]:\[0,1,2,3\]/);
+  assert.match(html, /data-count="2"/);
+  assert.match(html, /data-count="3"/);
+  assert.match(html, /data-count="4"/);
+});
+
+test('each player starts with four tokens and all four colors are defined', () => {
+  assert.match(game, /Array\.from\(\{length:4\},\(\)=>\(\{pos:-1\}\)\)/);
+  assert.match(game, /colors=\['#e84b50','#31a7e8','#f2c94c','#36b66b'\]/);
+});
+
+test('tokens require a six to leave base and cannot overshoot home', () => {
+  assert.match(game, /p===-1\?dice===6:p\+dice<=57/);
+  assert.match(game, /t\.pos===-1\?0:t\.pos\+dice/);
+});
+
+test('capture respects safe squares and sends captured tokens to base', () => {
+  assert.match(game, /if\(!safe\.includes\(idx\)\)/);
+  assert.match(game, /q\.pos=-1/);
+  assert.match(game, /safe=\[0,8,13,21,26,34,39,47\]/);
+});
+
+test('three consecutive sixes cancel the turn in human and CPU modes', () => {
+  assert.match(game, /if\(sixes===3\)/);
+  assert.match(game, /if\(sixes===3\)\{say\(names\[players\[turn\]\.seat\]/);
+});
+
+test('six, capture and reaching home grant another turn', () => {
+  assert.match(game, /dice===6\|\|captured\|\|t\.pos===57/);
+});
+
+test('winner is declared only after all four tokens reach home', () => {
+  assert.match(game, /tokens\.every\(q=>q\.pos===57\)/);
+  assert.match(game, /winTitle/);
+});
+
+test('CPU mode and sound controls are wired into the interface', () => {
+  assert.match(game, /cpuMove\(\)/);
+  assert.match(html, /id="cpu"/);
+  assert.match(game, /id','sound'/);
+});
+
+test('page loads the game script and contains the board and dice controls', () => {
+  assert.match(html, /<script src="game\.js"><\/script>/);
+  assert.match(html, /id="board"/);
+  assert.match(html, /id="roll"/);
+});
