@@ -48,8 +48,6 @@ These are regression checks, not a replacement for full interactive gameplay tes
 
 - Online multiplayer, matchmaking, accounts or a server.
 - Play Store release signing and publishing.
-- Online multiplayer, matchmaking, accounts or a server.
-- Play Store release signing and publishing.
 - Verified physical-device test coverage across Android versions and screen sizes.
 
 ## Project links
