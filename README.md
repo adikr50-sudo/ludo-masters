@@ -12,6 +12,8 @@ A mobile-first 2D Ludo game built with HTML, SVG and JavaScript, packaged for An
 - Bonus roll after a six, a capture, or reaching home.
 - Three consecutive sixes cancel the current turn.
 - Responsive board layout for mobile screens.
+- Locked 3D Gold Premium branding across the game header, opening dialog, PWA icon and generated Android launcher icon.
+- Local match statistics, recent winner history and favorite player seats saved on the device.
 
 ## Run locally
 
@@ -44,6 +46,8 @@ These are regression checks, not a replacement for full interactive gameplay tes
 
 ## Not included yet
 
+- Online multiplayer, matchmaking, accounts or a server.
+- Play Store release signing and publishing.
 - Online multiplayer, matchmaking, accounts or a server.
 - Play Store release signing and publishing.
 - Verified physical-device test coverage across Android versions and screen sizes.
