@@ -82,3 +82,9 @@ test('app icon is a valid scalable SVG asset', () => {
 
 test('each player has an individual dice control and turn-gated activation', () => { for (const seat of [0,1,2,3]) assert.match(html, new RegExp('data-player-roll="'+seat+'"')); assert.match(game, /dieValues\[players\[turn\]\.seat\]=dice/); assert.match(game, /b\.disabled=idx<0\|\|!active\|\|waiting\|\|gameOver\|\|players\[idx\]\.cpu/); });
 test('game screen uses the white and blue player-card layout', () => { assert.match(html, /--bg:#f4f8ff/); assert.match(html, /player-dice-grid/); });
+
+test('four distinct full-body character illustrations are embedded for player seats', () => {
+  for (const seat of [0,1,2,3]) assert.match(html, new RegExp('aria-label="(?:Red|Blue|Yellow|Green) player character"'));
+  assert.equal((html.match(/aria-label="(?:Red|Blue|Yellow|Green) player character"/g)||[]).length, 4);
+  assert.match(html, /\.player-avatar svg/);
+});
