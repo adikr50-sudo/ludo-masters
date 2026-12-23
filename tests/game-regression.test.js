@@ -58,3 +58,24 @@ test('page loads the game script and contains the board and dice controls', () =
   assert.match(html, /id="board"/);
   assert.match(html, /id="roll"/);
 });
+
+test('PWA manifest declares a standalone installable app and icon', () => {
+  const manifest = JSON.parse(fs.readFileSync('www/manifest.webmanifest', 'utf8'));
+  assert.equal(manifest.name, 'LUDO MASTERS');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some(icon => icon.src === 'icons/icon.svg'));
+  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
+});
+
+test('offline service worker precaches the game shell and cleans old caches', () => {
+  const worker = fs.readFileSync('www/sw.js', 'utf8');
+  for (const asset of ['./index.html', './game.js', './manifest.webmanifest']) assert.ok(worker.includes(asset));
+  assert.match(worker, /caches\.keys\(\)/);
+  assert.match(html, /serviceWorker\.register\("\.\/sw\.js"\)/);
+});
+
+test('app icon is a valid scalable SVG asset', () => {
+  const icon = fs.readFileSync('www/icons/icon.svg', 'utf8');
+  assert.match(icon, /<svg[^>]+viewBox="0 0 512 512"/);
+  assert.match(icon, /LUDO|#f4c65e|#e84b50/);
+});
