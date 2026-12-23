@@ -59,5 +59,28 @@ function move(pi,ti){if(pi!==turn||!waiting||!canMove(pi,ti))return;let t=player
 function cpuMove(){if(gameOver||!players[turn]?.cpu||waiting)return;setTimeout(()=>{if(gameOver||!players[turn]?.cpu)return;dice=1+Math.floor(Math.random()*6);dieValues[players[turn].seat]=dice;animateDice();rollBtn.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][dice-1];sixes=dice===6?sixes+1:0;if(sixes===3){say(names[players[turn].seat]+' rolled three sixes — turn cancelled');setTimeout(next,850);return}waiting=true;let opts=players[turn].tokens.map((t,i)=>canMove(turn,i)?i:-1).filter(i=>i>=0);if(!opts.length){waiting=false;say(names[players[turn].seat]+' rolled '+dice+' — no legal move');if(dice===6){say('CPU gets another roll');setTimeout(cpuMove,500)}else setTimeout(next,600);return}let chosen=opts.map(i=>{let t=players[turn].tokens[i],nextPos=t.pos===-1?0:t.pos+dice,score=t.pos===-1?30:nextPos>=57?160:nextPos>=51?95:nextPos;let landing=nextPos<51?(starts[players[turn].seat]+nextPos)%52:-1;if(landing>=0&&!safe.includes(landing)){let enemies=players.flatMap((pl,pj)=>pj===turn?[]:pl.tokens.filter(q=>q.pos>=0&&q.pos<51&&(starts[pl.seat]+q.pos)%52===landing));if(enemies.length)score+=120+enemies.length*15}if(landing>=0&&safe.includes(landing))score+=12;if(nextPos>=51)score+=18;return{i,score}}).sort((a,b)=>b.score-a.score)[0].i;draw();say(names[players[turn].seat]+' rolled '+dice);setTimeout(()=>move(turn,chosen),650)},650)}
 function beep(){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=520;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.09)}catch(e){}}
 document.getElementById('hint').onclick=()=>{if(!waiting)return;let legal=players[turn].tokens.map((t,i)=>canMove(turn,i)?i+1:null).filter(Boolean);say(legal.length?'Legal tokens: '+legal.join(', ')+'. Tap a glowing token.':'No legal move.');};
-rollBtn.onclick=roll;document.querySelectorAll('[data-player-roll]').forEach(b=>b.addEventListener('click',()=>{const idx=players.findIndex(p=>p.seat===+b.dataset.playerRoll);if(idx===turn)roll()}));document.getElementById('newGame').onclick=()=>document.getElementById('setup').classList.remove('hide');document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>start(+b.dataset.count,false));document.getElementById('cpu').onclick=()=>start(4,true);document.getElementById('again').onclick=()=>{document.getElementById('winner').classList.add('hide');document.getElementById('setup').classList.remove('hide')};document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound on':'🔇 Sound off'};start(4,false);document.getElementById('setup').classList.remove('hide');
+rollBtn.onclick=roll;document.querySelectorAll('[data-player-roll]').forEach(b=>b.addEventListener('click',()=>{const idx=players.findIndex(p=>p.seat===+b.dataset.playerRoll);if(idx===turn)roll()}));document.getElementById('newGame').onclick=()=>document.getElementById('setup').classList.remove('hide');document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>start(+b.dataset.count,false));document.getElementById('cpu').onclick=()=>start(4,true);document.getElementById('again').onclick=()=>{document.getElementById('winner').classList.add('hide');document.getElementById('setup').classList.remove('hide')};function syncSound(){document.getElementById('sound').textContent=sound?'🔊 Sound On':'🔇 Sound Off';document.getElementById('topSound').textContent=sound?'🔊':'🔇';document.getElementById('settingsSound').textContent=sound?'🔊 Sound: On':'🔇 Sound: Off'}
+function toggleSound(){sound=!sound;syncSound()}
+document.getElementById('sound').onclick=toggleSound;
+document.getElementById('topSound').onclick=toggleSound;
+document.getElementById('settings').onclick=()=>document.getElementById('settingsPanel').classList.remove('hide');
+document.getElementById('settingsSound').onclick=toggleSound;
+document.getElementById('closeSettings').onclick=()=>document.getElementById('settingsPanel').classList.add('hide');
+document.getElementById('closeNav').onclick=()=>document.getElementById('navPanel').classList.add('hide');
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));
+ const tab=b.dataset.nav,done=players.reduce((n,p)=>n+p.tokens.filter(t=>t.pos===57).length,0),total=players.length*4;
+ const descriptions={
+  Home:'Your live Ludo board is ready. Roll your colour dice and move your tokens.',
+  Analysis:'Live game analysis: '+done+' of '+total+' tokens have reached home. Current turn: '+(players[turn]?names[players[turn].seat]:'—')+'.',
+  Results:gameOver?'Game finished. '+(document.getElementById('winTitle').textContent)+'':'No winner yet. '+done+' tokens have reached home in this match.',
+  Favorites:'Favourite players can be selected here in a future profile update. Your current match remains saved on this screen.',
+  Profile:'Local player profile · '+players.length+' active seats · '+(players.some(p=>p.cpu)?'CPU match':'Pass-and-play match')+'.'
+ };
+ if(tab==='Home'){document.getElementById('navPanel').classList.add('hide');return}
+ document.getElementById('navTitle').textContent=tab;
+ document.getElementById('navDescription').textContent=descriptions[tab];
+ document.getElementById('navPanel').classList.remove('hide');
+}));
+syncSound();start(4,false);document.getElementById('setup').classList.remove('hide');
 })();
