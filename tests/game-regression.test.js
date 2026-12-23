@@ -112,5 +112,5 @@ test('manifest and browser theme colors match the white-blue game interface', ()
 });
 test('service worker cache version is bumped for the updated interface', () => {
   const worker = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(worker, /ludo-masters-shell-v2/);
+  assert.match(worker, /ludo-masters-shell-v3/);
 });
