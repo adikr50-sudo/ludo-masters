@@ -79,3 +79,6 @@ test('app icon is a valid scalable SVG asset', () => {
   assert.match(icon, /<svg[^>]+viewBox="0 0 512 512"/);
   assert.match(icon, /LUDO|#f4c65e|#e84b50/);
 });
+
+test('each player has an individual dice control and turn-gated activation', () => { for (const seat of [0,1,2,3]) assert.match(html, new RegExp('data-player-roll="'+seat+'"')); assert.match(game, /dieValues\[players\[turn\]\.seat\]=dice/); assert.match(game, /b\.disabled=idx<0\|\|!active\|\|waiting\|\|gameOver\|\|players\[idx\]\.cpu/); });
+test('game screen uses the white and blue player-card layout', () => { assert.match(html, /--bg:#f4f8ff/); assert.match(html, /player-dice-grid/); });
