@@ -103,3 +103,14 @@ test('human three-six cancellation refreshes disabled dice state', () => {
 test('CPU no-legal-move result updates the visible turn status', () => {
   assert.match(game, /rolled '\+dice\+' — no legal move/);
 });
+
+test('manifest and browser theme colors match the white-blue game interface', () => {
+  const manifest = JSON.parse(fs.readFileSync('www/manifest.webmanifest', 'utf8'));
+  assert.equal(manifest.theme_color, '#eaf3ff');
+  assert.equal(manifest.background_color, '#eaf3ff');
+  assert.match(html, /name="theme-color" content="#eaf3ff"/);
+});
+test('service worker cache version is bumped for the updated interface', () => {
+  const worker = fs.readFileSync('www/sw.js', 'utf8');
+  assert.match(worker, /ludo-masters-shell-v2/);
+});
