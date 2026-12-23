@@ -88,3 +88,18 @@ test('four distinct full-body character illustrations are embedded for player se
   assert.equal((html.match(/aria-label="(?:Red|Blue|Yellow|Green) player character"/g)||[]).length, 4);
   assert.match(html, /\.player-avatar svg/);
 });
+
+
+test('active player own die animates instead of hidden legacy die', () => {
+  assert.match(game, /querySelector\('\.player-card\.active \.player-die'\)/);
+  assert.match(html, /\.player-die\.rolling/);
+});
+test('new game selection is shown on first launch', () => {
+  assert.match(game, /start\(4,false\);document\.getElementById\('setup'\)\.classList\.remove\('hide'\)/);
+});
+test('human three-six cancellation refreshes disabled dice state', () => {
+  assert.match(game, /waiting=false;rollBtn\.disabled=true;render\(\);setTimeout\(next,850\)/);
+});
+test('CPU no-legal-move result updates the visible turn status', () => {
+  assert.match(game, /rolled '\+dice\+' — no legal move/);
+});
