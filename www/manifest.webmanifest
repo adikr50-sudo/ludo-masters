@@ -1,0 +1,19 @@
+{
+  "name": "LUDO MASTERS",
+  "short_name": "Ludo Masters",
+  "description": "Play Ludo with friends or challenge CPU opponents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1422",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
