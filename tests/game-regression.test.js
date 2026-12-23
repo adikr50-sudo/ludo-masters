@@ -50,7 +50,7 @@ test('winner is declared only after all four tokens reach home', () => {
 test('CPU mode and sound controls are wired into the interface', () => {
   assert.match(game, /cpuMove\(\)/);
   assert.match(html, /id="cpu"/);
-  assert.match(game, /id','sound'/);
+  assert.match(game, /getElementById\\('sound'\\)/);
 });
 
 test('page loads the game script and contains the board and dice controls', () => {
