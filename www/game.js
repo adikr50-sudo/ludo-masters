@@ -5,7 +5,7 @@ let players=[],turn=0,dice=0,waiting=false,gameOver=false,sound=true,sixes=0;
 function el(tag,a={},p=svg){let n=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));p.appendChild(n);return n}
 function cell(x,y,w=1,h=1,fill,stroke='#c8ced6'){el('rect',{x:x*40+1,y:y*40+1,width:w*40-2,height:h*40-2,rx:3,fill,stroke,'stroke-width':1.4})}
 function centre(x,y){return [x*40+20,y*40+20]}
-function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[0,0],[9,0],[9,9],[0,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[7,6],[8,7],[7,8],[6,7]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[7,6-k]:pi===1?[8+k,7]:pi===2?[7,8+k]:[6-k,7]}return route[(starts[pi]+t.pos)%52]}
+function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[0,0],[9,0],[9,9],[0,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[7,6],[8,7],[7,8],[6,7]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[7,k]:pi===1?[14-k,7]:pi===2?[7,14-k]:[k,7]}return route[(starts[pi]+t.pos)%52]}
 function draw(){
 svg.innerHTML='';
 cell(0,0,15,15,'#f7f3e9');
