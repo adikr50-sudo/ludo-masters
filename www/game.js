@@ -6,8 +6,45 @@ function el(tag,a={},p=svg){let n=document.createElementNS(NS,tag);Object.entrie
 function cell(x,y,w=1,h=1,fill,stroke='#c8ced6'){el('rect',{x:x*40+1,y:y*40+1,width:w*40-2,height:h*40-2,rx:3,fill,stroke,'stroke-width':1.4})}
 function centre(x,y){return [x*40+20,y*40+20]}
 function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[0,0],[9,0],[9,9],[0,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[7,6],[8,7],[7,8],[6,7]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[7,6-k]:pi===1?[8+k,7]:pi===2?[7,8+k]:[6-k,7]}return route[(starts[pi]+t.pos)%52]}
-function draw(){svg.innerHTML='';cell(0,0,15,15,'#f7f3e9');let homes=[[0,0],[9,0],[9,9],[0,9]];homes.forEach(([x,y],i)=>{cell(x,y,6,6,colors[i]);cell(x+1,y+1,4,4,'#fff8e9')});route.forEach((p,i)=>cell(p[0],p[1],1,1,safe.includes(i)?'#f7df9c':'#fff'));for(let p=0;p<4;p++)for(let s=1;s<=6;s++){let x=p===0?7:p===1?14-s:p===2?7:s,y=p===0?s:p===1?7:p===2?14-s:7;cell(x,y,1,1,colors[p],'#fff')}el('polygon',{points:'240,240 360,240 300,300',fill:colors[0]});el('polygon',{points:'360,240 360,360 300,300',fill:colors[1]});el('polygon',{points:'360,360 240,360 300,300',fill:colors[2]});el('polygon',{points:'240,360 240,240 300,300',fill:colors[3]});
-players.forEach((pl,pi)=>pl.tokens.forEach((t,ti)=>{let pos=tokenPos(pi,t,ti),[x,y]=centre(...pos),g=el('g',{style:'cursor:pointer'});el('circle',{cx:x,cy:y,r:14,fill:'#0005'},g);el('circle',{cx:x,cy:y-2,r:12,fill:colors[pi],stroke:'#fff','stroke-width':2.5},g);if(waiting&&pi===turn&&canMove(pi,ti))el('circle',{cx:x,cy:y-2,r:18,fill:'none',stroke:'#f5d47b','stroke-width':4,'stroke-dasharray':'4 3'},g);g.addEventListener('click',()=>move(pi,ti))}))}
+function draw(){
+svg.innerHTML='';
+cell(0,0,15,15,'#f7f3e9');
+let homes=[[0,0],[9,0],[9,9],[0,9]];
+homes.forEach(([x,y],i)=>{cell(x,y,6,6,colors[i]);cell(x+1,y+1,4,4,'#fff8e9')});
+route.forEach((p,i)=>cell(p[0],p[1],1,1,safe.includes(i)?'#f7df9c':'#fff'));
+for(let p=0;p<4;p++)for(let step=1;step<=6;step++){
+ let x=p===0?7:p===1?14-step:p===2?7:step;
+ let y=p===0?step:p===1?7:p===2?14-step:7;
+ cell(x,y,1,1,colors[p],'#fff');
+}
+el('polygon',{points:'240,240 360,240 300,300',fill:colors[0]});
+el('polygon',{points:'360,240 360,360 300,300',fill:colors[1]});
+el('polygon',{points:'360,360 240,360 300,300',fill:colors[2]});
+el('polygon',{points:'240,360 240,240 300,300',fill:colors[3]});
+let pieces=[];
+players.forEach((pl,pi)=>pl.tokens.forEach((t,ti)=>{
+ let pos=tokenPos(pi,t,ti);
+ let key=t.pos===-1?'base-'+pi+'-'+ti:pos.map(v=>Math.round(v*100)).join(':');
+ pieces.push({pl,pi,ti,t,pos,key});
+}));
+let groups=new Map();
+pieces.forEach(piece=>{if(!groups.has(piece.key))groups.set(piece.key,[]);groups.get(piece.key).push(piece)});
+pieces.forEach(piece=>{
+ let {pi,ti,t,pos,key}=piece,[x,y]=centre(...pos);
+ let group=groups.get(key),slot=group.indexOf(piece);
+ if(t.pos!==-1&&group.length>1){
+  let offsets=[[ -7,-7],[7,-7],[-7,7],[7,7],[0,-10],[10,0],[0,10],[-10,0]];
+  let off=offsets[slot%offsets.length];x+=off[0];y+=off[1];
+ }
+ let g=el('g',{style:'cursor:pointer'});
+ el('circle',{cx:x,cy:y+1,r:13,fill:'#0006'},g);
+ el('circle',{cx:x,cy:y-1,r:11.5,fill:colors[pi],stroke:'#fff','stroke-width':2},g);
+ el('path',{d:'M '+(x-5)+' '+(y-6)+' Q '+x+' '+(y-12)+' '+(x+5)+' '+(y-6),fill:'none',stroke:'#fff9','stroke-width':2,'stroke-linecap':'round'},g);
+ el('text',{x,y:y+4,'text-anchor':'middle','font-size':9,'font-weight':900,fill:pi===2?'#493300':'#fff'},g).textContent=String(ti+1);
+ if(waiting&&pi===turn&&canMove(pi,ti))el('circle',{cx:x,cy:y-1,r:17,fill:'none',stroke:'#f5d47b','stroke-width':3.5,'stroke-dasharray':'4 3'},g);
+ g.addEventListener('click',()=>move(pi,ti));
+});
+}
 function render(){playersEl.innerHTML='';players.forEach((p,i)=>{let d=document.createElement('span');d.className='player'+(i===turn?' active':'');d.innerHTML='<i class="dot" style="--c:'+colors[i]+'"></i>'+names[i]+' '+p.tokens.filter(t=>t.pos===57).length+'/4'+(p.cpu?' 🤖':'');playersEl.appendChild(d)})}
 function say(s){status.textContent=s;render()}
 function start(n,cpu){players=Array.from({length:n},(_,i)=>({cpu:cpu&&i>0,tokens:Array.from({length:4},()=>({pos:-1}))}));turn=0;dice=0;waiting=false;gameOver=false;sixes=0;document.getElementById('setup').classList.add('hide');document.getElementById('winner').classList.add('hide');document.getElementById('modeTag').textContent=cpu?'VS CPU':'LOCAL GAME';rollBtn.disabled=false;draw();say("Red's turn — roll the dice")}
