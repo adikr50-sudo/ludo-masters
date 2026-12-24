@@ -119,4 +119,4 @@ test('locked 3D gold logo appears in header, opening screen and app icon', () =>
 
 test('local profile stats, match history and favorite player controls are persisted', () => { assert.match(game,/localStorage\.getItem\(STORE/); assert.match(game,/saved\.history\.unshift/); assert.match(game,/data-favorite-seat/); assert.match(html,/id="navExtra"/); });
 
-test('sound volume control is persisted and applied to sound effects', () => { assert.match(html,/id="volume"/); assert.match(game,/saved\.volume=Number\(e\.target\.value\)/); assert.match(game,/saved\\.volume\\)\\)\\/100/); });
+test('sound volume control is persisted and applied to sound effects', () => { assert.match(html,/id="volume"/); assert.match(game,/saved\.volume=Number\(e\.target\.value\)/); assert.match(game,/Math.min\\(100,Number\\(saved\\.volume\\)\\|\\|0\\)\\/100/); });
