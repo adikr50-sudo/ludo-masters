@@ -120,3 +120,14 @@ test('locked 3D gold logo appears in header, opening screen and app icon', () =>
 test('local profile stats, match history and favorite player controls are persisted', () => { assert.match(game,/localStorage\.getItem\(STORE/); assert.match(game,/saved\.history\.unshift/); assert.match(game,/data-favorite-seat/); assert.match(html,/id="navExtra"/); });
 
 test('sound volume control is persisted and applied to sound effects', () => { assert.match(html,/id="volume"/); assert.match(game,/saved\.volume=Number\(e\.target\.value\)/); assert.ok(game.includes('Math.min(100,Number(saved.volume)||0))/100')); });
+
+
+test('four player characters use shaded chibi SVG artwork with distinct color gradients', () => {
+  for (const name of ['Red','Blue','Green','Yellow']) {
+    const match = html.match(new RegExp('<svg viewBox="0 0 44 54" role="img" aria-label="'+name+' player character">([\\s\\S]*?)<\\/svg>'));
+    assert.ok(match, 'Missing '+name+' character');
+    assert.match(match[1], /linearGradient/);
+    assert.match(match[1], /radialGradient/);
+    assert.match(match[1], /ellipse/);
+  }
+});
