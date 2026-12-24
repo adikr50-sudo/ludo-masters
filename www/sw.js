@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'ludo-masters-shell-v5';
+const CACHE_NAME = 'ludo-masters-shell-v6';
 const APP_SHELL = ['./', './index.html', './game.js', './manifest.webmanifest', './icons/icon.svg', './icons/logo.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
