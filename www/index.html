@@ -49,10 +49,106 @@ button{font:inherit}.app{width:min(100%,560px);min-height:100dvh;padding:12px 13
  <div class="top-actions"><div class="coin-pill"><span class="coin">●</span><span id="coinCount">1,250</span></div><button class="icon-btn" id="settings" aria-label="Settings">⚙</button><button class="icon-btn" id="topSound" aria-label="Sound">🔊</button></div>
 </header>
 <section class="player-dice-grid" id="playerDice" aria-label="Player cards and individual dice">
-<div class="player-card" data-seat="0"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Red player character"><ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/><path d="M13 30 Q22 24 31 30 L34 43 Q22 49 10 43Z" fill="#df3e45" stroke="#8e2028" stroke-width="1.4"/><path d="M14 34 L7 43 M30 34 L37 43" stroke="#f0c49b" stroke-width="4" stroke-linecap="round"/><path d="M17 42 L15 50 M27 42 L29 50" stroke="#26364b" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="17" r="11" fill="#f1c9a6" stroke="#a86d50" stroke-width="1"/><path d="M11 17 Q9 3 23 4 Q36 5 33 19 L29 13 Q22 17 13 12Z" fill="#432c27"/><circle cx="18" cy="18" r="1.2" fill="#252525"/><circle cx="26" cy="18" r="1.2" fill="#252525"/><path d="M19 23 Q22 25 25 23" fill="none" stroke="#a34d48" stroke-width="1.2" stroke-linecap="round"/></svg></span>Red<small id="score-0">0/4 home</small></div><button class="player-die" data-player-roll="0" aria-label="Red roll dice">⚄</button></div>
-<div class="player-card" data-seat="1"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Blue player character"><ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/><path d="M13 30 Q22 24 31 30 L34 43 Q22 49 10 43Z" fill="#238bd1" stroke="#155b91" stroke-width="1.4"/><path d="M14 34 L7 43 M30 34 L37 43" stroke="#dcae86" stroke-width="4" stroke-linecap="round"/><path d="M17 42 L15 50 M27 42 L29 50" stroke="#26364b" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="17" r="11" fill="#e8b990" stroke="#a86d50" stroke-width="1"/><path d="M11 17 Q10 4 22 4 Q34 5 33 17 L29 12 Q21 15 13 12Z" fill="#241e1d"/><circle cx="18" cy="18" r="1.2" fill="#252525"/><circle cx="26" cy="18" r="1.2" fill="#252525"/><path d="M19 23 Q22 25 25 23" fill="none" stroke="#a34d48" stroke-width="1.2" stroke-linecap="round"/></svg></span>Blue<small id="score-1">0/4 home</small></div><button class="player-die" data-player-roll="1" aria-label="Blue roll dice">⚄</button></div>
-<div class="player-card" data-seat="3"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Green player character"><ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/><path d="M13 30 Q22 24 31 30 L34 43 Q22 49 10 43Z" fill="#279c5e" stroke="#176b3e" stroke-width="1.4"/><path d="M14 34 L7 43 M30 34 L37 43" stroke="#d6a17e" stroke-width="4" stroke-linecap="round"/><path d="M17 42 L15 50 M27 42 L29 50" stroke="#26364b" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="17" r="11" fill="#dfb18e" stroke="#9b6a4d" stroke-width="1"/><path d="M11 17 Q9 4 22 4 Q35 5 33 18 L29 12 Q21 16 13 12Z" fill="#30221e"/><circle cx="18" cy="18" r="1.2" fill="#252525"/><circle cx="26" cy="18" r="1.2" fill="#252525"/><path d="M19 23 Q22 25 25 23" fill="none" stroke="#994d43" stroke-width="1.2" stroke-linecap="round"/></svg></span>Green<small id="score-3">0/4 home</small></div><button class="player-die" data-player-roll="3" aria-label="Green roll dice">⚄</button></div>
-<div class="player-card" data-seat="2"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Yellow player character"><ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/><path d="M13 30 Q22 24 31 30 L34 43 Q22 49 10 43Z" fill="#e6b82e" stroke="#9b7414" stroke-width="1.4"/><path d="M14 34 L7 43 M30 34 L37 43" stroke="#b97850" stroke-width="4" stroke-linecap="round"/><path d="M17 42 L15 50 M27 42 L29 50" stroke="#26364b" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="17" r="11" fill="#c98e68" stroke="#89543d" stroke-width="1"/><path d="M11 17 Q9 4 22 4 Q35 5 33 18 L29 12 Q20 16 13 12Z" fill="#171515"/><circle cx="18" cy="18" r="1.2" fill="#252525"/><circle cx="26" cy="18" r="1.2" fill="#252525"/><path d="M19 23 Q22 25 25 23" fill="none" stroke="#8b443d" stroke-width="1.2" stroke-linecap="round"/></svg></span>Yellow<small id="score-2">0/4 home</small></div><button class="player-die" data-player-roll="2" aria-label="Yellow roll dice">⚄</button></div>
+<div class="player-card" data-seat="0"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Red player character">
+ <defs>
+  <linearGradient id="body0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".28" stop-color="#df3e45"/><stop offset="1" stop-color="#df3e45" stop-opacity=".72"/></linearGradient>
+  <radialGradient id="skin0" cx="35%" cy="25%" r="80%"><stop stop-color="#fff0dc"/><stop offset=".48" stop-color="#f1c9a6"/><stop offset="1" stop-color="#a86d50"/></radialGradient>
+  <linearGradient id="hair0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#665047"/><stop offset=".4" stop-color="#432c27"/><stop offset="1" stop-color="#171515"/></linearGradient>
+  <linearGradient id="pants0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596b83"/><stop offset="1" stop-color="#172b43"/></linearGradient>
+ </defs>
+ <ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/>
+ <path d="M17 40L15 50Q17 52 21 50L22 41M25 41L27 50Q30 52 32 50L29 39" fill="url(#pants0)" stroke="#172b43" stroke-width="1"/>
+ <path d="M12 29Q22 24 32 29L35 42Q22 49 9 42Z" fill="url(#body0)" stroke="#df3e45" stroke-width="1.2"/>
+ <path d="M15 32Q22 35 29 32L28 44Q22 47 16 44Z" fill="#df3e45" opacity=".55"/>
+ <path d="M13 32L7 42Q7 45 10 45L17 37M31 32L37 42Q37 45 34 45L27 37" fill="none" stroke="url(#skin0)" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M18 28L22 34L26 28" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+ <circle cx="22" cy="17" r="11.5" fill="url(#skin0)" stroke="#9b6a4d" stroke-width=".8"/>
+ <path d="M10 19Q7 3 22 3Q37 3 34 20L30 14Q23 17 13 13Z" fill="url(#hair0)"/>
+ <path d="M12 12Q17 7 20 12Q24 8 31 12L29 17Q22 14 14 17Z" fill="#432c27" opacity=".95"/>
+ <path d="M11 19Q9 24 14 27" fill="none" stroke="#432c27" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M33 19Q35 24 30 27" fill="none" stroke="#432c27" stroke-width="2.3" stroke-linecap="round"/>
+ <ellipse cx="17.8" cy="19" rx="1.25" ry="1.65" fill="#202b39"/><ellipse cx="26.2" cy="19" rx="1.25" ry="1.65" fill="#202b39"/>
+ <circle cx="18.2" cy="18.5" r=".45" fill="#fff"/><circle cx="26.6" cy="18.5" r=".45" fill="#fff"/>
+ <path d="M21 21.5Q22 22.5 23 21.5" fill="none" stroke="#ad765b" stroke-width=".8" stroke-linecap="round"/>
+ <path d="M18.5 25Q22 27.5 25.5 25" fill="none" stroke="#9f514d" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse cx="14.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/><ellipse cx="29.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/>
+ <path d="M15 7Q21 3 27 7" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>
+ </svg></span>Red<small id="score-0">0/4 home</small></div><button class="player-die" data-player-roll="0" aria-label="Red roll dice">⚄</button></div>
+<div class="player-card" data-seat="1"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Blue player character">
+ <defs>
+  <linearGradient id="body1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".28" stop-color="#238bd1"/><stop offset="1" stop-color="#238bd1" stop-opacity=".72"/></linearGradient>
+  <radialGradient id="skin1" cx="35%" cy="25%" r="80%"><stop stop-color="#fff0dc"/><stop offset=".48" stop-color="#e8b990"/><stop offset="1" stop-color="#a86d50"/></radialGradient>
+  <linearGradient id="hair1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#665047"/><stop offset=".4" stop-color="#241e1d"/><stop offset="1" stop-color="#171515"/></linearGradient>
+  <linearGradient id="pants1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596b83"/><stop offset="1" stop-color="#172b43"/></linearGradient>
+ </defs>
+ <ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/>
+ <path d="M17 40L15 50Q17 52 21 50L22 41M25 41L27 50Q30 52 32 50L29 39" fill="url(#pants1)" stroke="#172b43" stroke-width="1"/>
+ <path d="M12 29Q22 24 32 29L35 42Q22 49 9 42Z" fill="url(#body1)" stroke="#238bd1" stroke-width="1.2"/>
+ <path d="M15 32Q22 35 29 32L28 44Q22 47 16 44Z" fill="#238bd1" opacity=".55"/>
+ <path d="M13 32L7 42Q7 45 10 45L17 37M31 32L37 42Q37 45 34 45L27 37" fill="none" stroke="url(#skin1)" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M18 28L22 34L26 28" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+ <circle cx="22" cy="17" r="11.5" fill="url(#skin1)" stroke="#9b6a4d" stroke-width=".8"/>
+ <path d="M10 18Q8 4 22 3Q36 4 34 18L30 12Q23 15 13 12Z" fill="url(#hair1)"/>
+ <path d="M12 12Q17 8 21 12Q26 8 31 13L29 17Q22 14 14 17Z" fill="#241e1d" opacity=".95"/>
+ <path d="M11 19Q9 24 14 27" fill="none" stroke="#241e1d" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M33 19Q35 24 30 27" fill="none" stroke="#241e1d" stroke-width="2.3" stroke-linecap="round"/>
+ <ellipse cx="17.8" cy="19" rx="1.25" ry="1.65" fill="#202b39"/><ellipse cx="26.2" cy="19" rx="1.25" ry="1.65" fill="#202b39"/>
+ <circle cx="18.2" cy="18.5" r=".45" fill="#fff"/><circle cx="26.6" cy="18.5" r=".45" fill="#fff"/>
+ <path d="M21 21.5Q22 22.5 23 21.5" fill="none" stroke="#ad765b" stroke-width=".8" stroke-linecap="round"/>
+ <path d="M18.5 25Q22 27.5 25.5 25" fill="none" stroke="#9f514d" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse cx="14.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/><ellipse cx="29.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/>
+ <path d="M15 7Q21 3 27 7" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>
+ </svg></span>Blue<small id="score-1">0/4 home</small></div><button class="player-die" data-player-roll="1" aria-label="Blue roll dice">⚄</button></div>
+<div class="player-card" data-seat="3"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Green player character">
+ <defs>
+  <linearGradient id="body2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".28" stop-color="#279c5e"/><stop offset="1" stop-color="#279c5e" stop-opacity=".72"/></linearGradient>
+  <radialGradient id="skin2" cx="35%" cy="25%" r="80%"><stop stop-color="#fff0dc"/><stop offset=".48" stop-color="#dfb18e"/><stop offset="1" stop-color="#a86d50"/></radialGradient>
+  <linearGradient id="hair2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#665047"/><stop offset=".4" stop-color="#30221e"/><stop offset="1" stop-color="#171515"/></linearGradient>
+  <linearGradient id="pants2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596b83"/><stop offset="1" stop-color="#172b43"/></linearGradient>
+ </defs>
+ <ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/>
+ <path d="M17 40L15 50Q17 52 21 50L22 41M25 41L27 50Q30 52 32 50L29 39" fill="url(#pants2)" stroke="#172b43" stroke-width="1"/>
+ <path d="M12 29Q22 24 32 29L35 42Q22 49 9 42Z" fill="url(#body2)" stroke="#279c5e" stroke-width="1.2"/>
+ <path d="M15 32Q22 35 29 32L28 44Q22 47 16 44Z" fill="#279c5e" opacity=".55"/>
+ <path d="M13 32L7 42Q7 45 10 45L17 37M31 32L37 42Q37 45 34 45L27 37" fill="none" stroke="url(#skin2)" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M18 28L22 34L26 28" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+ <circle cx="22" cy="17" r="11.5" fill="url(#skin2)" stroke="#9b6a4d" stroke-width=".8"/>
+ <path d="M10 19Q8 5 22 4Q36 5 34 19L30 13Q23 17 13 13Z" fill="url(#hair2)"/>
+ <path d="M12 12Q17 8 21 12Q26 8 31 13L29 17Q22 14 14 17Z" fill="#30221e" opacity=".95"/>
+ <path d="M11 19Q9 24 14 27" fill="none" stroke="#30221e" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M33 19Q35 24 30 27" fill="none" stroke="#30221e" stroke-width="2.3" stroke-linecap="round"/>
+ <ellipse cx="17.8" cy="19" rx="1.25" ry="1.65" fill="#202b39"/><ellipse cx="26.2" cy="19" rx="1.25" ry="1.65" fill="#202b39"/>
+ <circle cx="18.2" cy="18.5" r=".45" fill="#fff"/><circle cx="26.6" cy="18.5" r=".45" fill="#fff"/>
+ <path d="M21 21.5Q22 22.5 23 21.5" fill="none" stroke="#ad765b" stroke-width=".8" stroke-linecap="round"/>
+ <path d="M18.5 25Q22 27.5 25.5 25" fill="none" stroke="#9f514d" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse cx="14.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/><ellipse cx="29.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/>
+ <path d="M15 7Q21 3 27 7" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>
+ </svg></span>Green<small id="score-3">0/4 home</small></div><button class="player-die" data-player-roll="3" aria-label="Green roll dice">⚄</button></div>
+<div class="player-card" data-seat="2"><div class="player-info"><span class="player-avatar"><svg viewBox="0 0 44 54" role="img" aria-label="Yellow player character">
+ <defs>
+  <linearGradient id="body3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".28" stop-color="#e6b82e"/><stop offset="1" stop-color="#e6b82e" stop-opacity=".72"/></linearGradient>
+  <radialGradient id="skin3" cx="35%" cy="25%" r="80%"><stop stop-color="#fff0dc"/><stop offset=".48" stop-color="#c98e68"/><stop offset="1" stop-color="#a86d50"/></radialGradient>
+  <linearGradient id="hair3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#665047"/><stop offset=".4" stop-color="#171515"/><stop offset="1" stop-color="#171515"/></linearGradient>
+  <linearGradient id="pants3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596b83"/><stop offset="1" stop-color="#172b43"/></linearGradient>
+ </defs>
+ <ellipse cx="22" cy="51" rx="11" ry="2.5" fill="#172b4933"/>
+ <path d="M17 40L15 50Q17 52 21 50L22 41M25 41L27 50Q30 52 32 50L29 39" fill="url(#pants3)" stroke="#172b43" stroke-width="1"/>
+ <path d="M12 29Q22 24 32 29L35 42Q22 49 9 42Z" fill="url(#body3)" stroke="#e6b82e" stroke-width="1.2"/>
+ <path d="M15 32Q22 35 29 32L28 44Q22 47 16 44Z" fill="#e6b82e" opacity=".55"/>
+ <path d="M13 32L7 42Q7 45 10 45L17 37M31 32L37 42Q37 45 34 45L27 37" fill="none" stroke="url(#skin3)" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M18 28L22 34L26 28" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+ <circle cx="22" cy="17" r="11.5" fill="url(#skin3)" stroke="#9b6a4d" stroke-width=".8"/>
+ <path d="M10 18Q8 4 22 3Q36 4 34 18L30 12Q23 15 13 12Z" fill="url(#hair3)"/>
+ <path d="M12 12Q17 8 21 12Q26 8 31 13L29 17Q22 14 14 17Z" fill="#171515" opacity=".95"/>
+ <path d="M11 19Q9 24 14 27" fill="none" stroke="#171515" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M33 19Q35 24 30 27" fill="none" stroke="#171515" stroke-width="2.3" stroke-linecap="round"/>
+ <ellipse cx="17.8" cy="19" rx="1.25" ry="1.65" fill="#202b39"/><ellipse cx="26.2" cy="19" rx="1.25" ry="1.65" fill="#202b39"/>
+ <circle cx="18.2" cy="18.5" r=".45" fill="#fff"/><circle cx="26.6" cy="18.5" r=".45" fill="#fff"/>
+ <path d="M21 21.5Q22 22.5 23 21.5" fill="none" stroke="#ad765b" stroke-width=".8" stroke-linecap="round"/>
+ <path d="M18.5 25Q22 27.5 25.5 25" fill="none" stroke="#9f514d" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse cx="14.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/><ellipse cx="29.5" cy="23" rx="2.1" ry="1.1" fill="#ee9d91" opacity=".35"/>
+ <path d="M15 7Q21 3 27 7" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>
+ </svg></span>Yellow<small id="score-2">0/4 home</small></div><button class="player-die" data-player-roll="2" aria-label="Yellow roll dice">⚄</button></div>
 </section>
 <div class="board-shell"><div class="board-label">THE ROYAL LUDO BOARD</div><div class="board-wrap"><svg class="board" id="board" viewBox="0 0 600 600" role="img" aria-label="Ludo game board"></svg></div></div>
 <section class="controls"><div class="status-wrap"><div class="turn-label">CURRENT TURN</div><div class="status" id="status">Red's turn — roll the dice</div></div><div class="action-buttons"><button class="btn" id="hint" disabled>✦ Hint</button><button class="btn primary" id="newGame">New Game</button></div></section>
