@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
+ <defs>
+  <linearGradient id="outfit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe78a"/><stop offset=".38" stop-color="#e5b52b"/><stop offset="1" stop-color="#946313"/></linearGradient>
+  <radialGradient id="skin" cx="32%" cy="22%" r="80%"><stop stop-color="#ffe4c8"/><stop offset=".55" stop-color="#d59b76"/><stop offset="1" stop-color="#87513f"/></radialGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#756057"/><stop offset=".3" stop-color="#261b18"/><stop offset="1" stop-color="#100e0e"/></linearGradient>
+  <linearGradient id="pants" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#526b8b"/><stop offset="1" stop-color="#172b47"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3a6"/><stop offset=".45" stop-color="#f4bf36"/><stop offset="1" stop-color="#a75d12"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <ellipse cx="90" cy="207" rx="42" ry="8" fill="#193b632b" filter="url(#shadow)"/>
+ <path d="M69 160L63 195Q70 204 83 198L88 166M101 164L108 197Q120 204 127 194L112 157" fill="url(#pants)" stroke="#172b47" stroke-width="3"/>
+ <path d="M58 194Q73 190 84 199L86 207Q76 214 57 207Q52 202 58 194M105 198Q118 188 132 195L139 207Q125 215 109 208Z" fill="#263c59" stroke="#15283f" stroke-width="3"/>
+ <path d="M61 105Q90 91 119 105L132 164Q91 184 48 164Z" fill="url(#outfit)" stroke="#946313" stroke-width="4"/>
+ <path d="M67 112Q90 126 113 112L108 169Q90 179 72 169Z" fill="#e5b52b" opacity=".55"/>
+ <path d="M65 117L42 155Q39 166 49 169L75 143M116 117L140 153Q144 164 133 169L107 143" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+ <path d="M78 105L90 126L102 105" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+ <path d="M75 142Q90 151 105 142" fill="none" stroke="#ffe78a" stroke-width="4" opacity=".8"/>
+ <circle cx="90" cy="70" r="43" fill="url(#skin)" stroke="#89583f" stroke-width="3"/>
+ <path d="M49 77Q38 22 90 18Q143 20 132 83L128 137Q116 151 109 122L111 73Q89 58 64 75L65 125Q51 145 43 119Z" fill="url(#hair)"/>
+ <path d="M54 76Q49 99 66 108" fill="none" stroke="url(#hair)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M126 76Q131 99 114 108" fill="none" stroke="url(#hair)" stroke-width="9" stroke-linecap="round"/>
+ <ellipse cx="75" cy="77" rx="4.5" ry="6" fill="#18283c"/><ellipse cx="105" cy="77" rx="4.5" ry="6" fill="#18283c"/>
+ <circle cx="76" cy="75" r="1.8" fill="#fff"/><circle cx="106" cy="75" r="1.8" fill="#fff"/>
+ <path d="M85 88Q90 92 95 88" fill="none" stroke="#9a604a" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M78 99Q90 109 102 99" fill="none" stroke="#8d3e45" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="66" cy="91" rx="7" ry="4" fill="#f38e85" opacity=".35"/><ellipse cx="114" cy="91" rx="7" ry="4" fill="#f38e85" opacity=".35"/>
+ <path d="M62 38L71 17L90 30L109 17L118 38L111 49L69 49Z" fill="url(#gold)" stroke="#9b5a10" stroke-width="3" stroke-linejoin="round"/>
+ <circle cx="90" cy="32" r="6" fill="#d52d36" stroke="#fff1a1" stroke-width="2"/>
+ <path d="M68 43Q90 53 112 43" fill="none" stroke="#fff3b5" stroke-width="3" opacity=".9"/>
+ <path d="M72 124Q90 134 108 124" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+ <circle cx="90" cy="153" r="8" fill="url(#gold)" stroke="#fff1b5" stroke-width="2"/>
+ <path d="M87 153L90 148L93 153L90 158Z" fill="#946313"/>
+ </svg>
