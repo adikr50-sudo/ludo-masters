@@ -31,6 +31,7 @@ for(let p=0;p<4;p++)for(let step=1;step<=6;step++){
  let y=p===0?7:p===1?step:p===2?7:14-step;
  cell(x,y,1,1,colors[p],'#fff');
 }
+[[300,65,'↓',colors[1]],[535,300,'←',colors[0]],[300,535,'↑',colors[3]],[65,300,'→',colors[2]]].forEach(([x,y,glyph,color])=>{const arrow=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle','font-size':27,'font-weight':1000,fill:color,stroke:'#fff','stroke-width':2.5,'paint-order':'stroke'});arrow.textContent=glyph});
 el('polygon',{points:'240,240 360,240 300,300',fill:colors[1]});
 el('polygon',{points:'360,240 360,360 300,300',fill:colors[0]});
 el('polygon',{points:'360,360 240,360 300,300',fill:colors[3]});
