@@ -5,6 +5,7 @@ A mobile-first 2D Ludo game built with HTML, SVG and JavaScript, packaged for An
 ## Current playable features
 
 - Local pass-and-play for 2, 3 or 4 players.
+- Human-versus-CPU matches with 2, 3 or 4 total seats.
 - Four tokens per player and four color-coded home areas.
 - Play against CPU opponents (four-player CPU match).
 - Dice roll animation, optional sound, legal-move highlighting and move hints.
