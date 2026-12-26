@@ -17,6 +17,9 @@ test('game supports 2, 3 and 4 player seat configurations plus matching CPU mode
   assert.match(html, /data-count="4"/);
   assert.match(html, /data-cpu-count="2"/);
   assert.match(html, /data-cpu-count="3"/);
+  assert.match(html, /2 Seats · 1 CPU/);
+  assert.match(html, /3 Seats · 2 CPU/);
+  assert.match(html, /4 Seats · 3 CPU/);
   assert.match(game, /data-cpu-count/);
 });
 
@@ -115,7 +118,7 @@ test('manifest and browser theme colors match the white-blue game interface', ()
 });
 test('service worker cache version is bumped for the updated interface', () => {
   const worker = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(worker, /ludo-masters-shell-v7/);
+  assert.match(worker, /ludo-masters-shell-v8/);
 });
 
 test('locked 3D gold logo appears in header, opening screen and app icon', () => { const logo=fs.readFileSync('www/icons/logo.svg','utf8'); const icon=fs.readFileSync('www/icons/icon.svg','utf8'); assert.match(logo,/LUDO/); assert.match(logo,/MASTERS/); assert.match(html,/src="icons\/logo\.svg"/); assert.match(icon,/MASTERS/); assert.match(fs.readFileSync('www/sw.js','utf8'),/icons\/logo\.svg/); });
