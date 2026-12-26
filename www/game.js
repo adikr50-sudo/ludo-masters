@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const svg=document.getElementById('board'),rollBtn=document.getElementById('roll'),status=document.getElementById('status'),playersEl=document.getElementById('players'),colors=['#e84b50','#31a7e8','#f2c94c','#36b66b'],names=['Red','Blue','Yellow','Green'],starts=[0,13,26,39],safe=[0,8,13,21,26,34,39,47],NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('board'),rollBtn=document.getElementById('roll'),status=document.getElementById('status'),playersEl=document.getElementById('players'),colors=['#e84b50','#31a7e8','#f2c94c','#36b66b'],names=['Red','Blue','Yellow','Green'],starts=[39,0,13,26],safe=[0,8,13,21,26,34,39,47],NS='http://www.w3.org/2000/svg';
 const route=[[7,1],[7,2],[7,3],[7,4],[7,5],[6,6],[5,6],[4,6],[3,6],[2,6],[1,6],[0,7],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,7],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0],[6,1],[6,2],[6,3]];
 let players=[],turn=0,dice=0,waiting=false,gameOver=false,sound=true,sixes=0;
 const dieValues=[0,0,0,0],faces=['⚄','⚀','⚁','⚂','⚃','⚄','⚅'];
@@ -11,25 +11,25 @@ function recordWin(seat){saved.wins++;saved.history.unshift({winner:names[seat],
 function el(tag,a={},p=svg){let n=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));p.appendChild(n);return n}
 function cell(x,y,w=1,h=1,fill,stroke='#c8ced6'){el('rect',{x:x*40+1,y:y*40+1,width:w*40-2,height:h*40-2,rx:3,fill,stroke,'stroke-width':1.4})}
 function centre(x,y){return [x*40+20,y*40+20]}
-function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[0,0],[9,0],[9,9],[0,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[7,6],[8,7],[7,8],[6,7]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[7,k]:pi===1?[14-k,7]:pi===2?[7,14-k]:[k,7]}return route[(starts[pi]+t.pos)%52]}
+function tokenPos(pi,t,ti){if(t.pos===-1){let b=[[2.35,2.35],[3.65,2.35],[2.35,3.65],[3.65,3.65]][ti],s=[[9,0],[0,0],[0,9],[9,9]][pi];return[s[0]+b[0],s[1]+b[1]]}if(t.pos>=57){let h=[[8,7],[7,6],[6,7],[7,8]][pi];return[h[0]+(ti%2-.5)*.24,h[1]+(Math.floor(ti/2)-.5)*.24]}if(t.pos>=51){let k=t.pos-50;return pi===0?[14-k,7]:pi===1?[7,k]:pi===2?[k,7]:[7,14-k]}return route[(starts[pi]+t.pos)%52]}
 function draw(){
 svg.innerHTML='';
 const defs=el('defs',{});
 colors.forEach((c,i)=>{const g=el('linearGradient',{id:'home'+i,x1:'0',y1:'0',x2:'1',y2:'1'},defs);el('stop',{offset:'0%','stop-color':c,'stop-opacity':'1'},g);el('stop',{offset:'100%','stop-color':c,'stop-opacity':'.68'},g);const t=el('radialGradient',{id:'token'+i,cx:'30%',cy:'22%',r:'78%'},defs);el('stop',{offset:'0%','stop-color':'#ffffff'},t);el('stop',{offset:'22%','stop-color':c},t);el('stop',{offset:'100%','stop-color':c},t)});
 const shadow=el('filter',{id:'tokenShadow',x:'-40%',y:'-40%',width:'180%',height:'190%'},defs);el('feGaussianBlur',{stdDeviation:'2'},shadow);
 cell(0,0,15,15,'#f7faff');
-let homes=[[0,0],[9,0],[9,9],[0,9]];
+let homes=[[9,0],[0,0],[0,9],[9,9]];
 homes.forEach(([x,y],i)=>{cell(x,y,6,6,'url(#home'+i+')');cell(x+1,y+1,4,4,'#ffffff')});
 route.forEach((p,i)=>cell(p[0],p[1],1,1,safe.includes(i)?'#f7df9c':'#fff'));
 for(let p=0;p<4;p++)for(let step=1;step<=6;step++){
- let x=p===0?7:p===1?14-step:p===2?7:step;
- let y=p===0?step:p===1?7:p===2?14-step:7;
+ let x=p===0?14-step:p===1?7:p===2?step:7;
+ let y=p===0?7:p===1?step:p===2?7:14-step;
  cell(x,y,1,1,colors[p],'#fff');
 }
-el('polygon',{points:'240,240 360,240 300,300',fill:colors[0]});
-el('polygon',{points:'360,240 360,360 300,300',fill:colors[1]});
-el('polygon',{points:'360,360 240,360 300,300',fill:colors[2]});
-el('polygon',{points:'240,360 240,240 300,300',fill:colors[3]});
+el('polygon',{points:'240,240 360,240 300,300',fill:colors[1]});
+el('polygon',{points:'360,240 360,360 300,300',fill:colors[0]});
+el('polygon',{points:'360,360 240,360 300,300',fill:colors[3]});
+el('polygon',{points:'240,360 240,240 300,300',fill:colors[2]});
 let pieces=[];
 players.forEach((pl,pi)=>pl.tokens.forEach((t,ti)=>{
  let seat=pl.seat,pos=tokenPos(seat,t,ti);
