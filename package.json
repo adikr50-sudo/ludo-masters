@@ -4,15 +4,17 @@
   "private": true,
   "description": "LUDO MASTERS mobile game",
   "scripts": {
-    "check": "node --check www/game.js && npm test",
+    "check": "node --check www/game.js && npm test && npm run test:browser",
     "android": "npx cap sync android",
-    "test": "node --test"
+    "test": "node --test tests/game-regression.test.js",
+    "test:browser": "node --test tests/browser-smoke.test.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "playwright": "^1.57.0"
   }
 }
