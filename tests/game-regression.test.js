@@ -90,10 +90,18 @@ test('app icon is a valid scalable SVG asset', () => {
 test('each player has an individual dice control and turn-gated activation', () => { for (const seat of [0,1,2,3]) assert.match(html, new RegExp('data-player-roll="'+seat+'"')); assert.match(game, /dieValues\[players\[turn\]\.seat\]=dice/); assert.match(game, /b\.disabled=idx<0\|\|!active\|\|waiting\|\|gameOver\|\|players\[idx\]\.cpu/); });
 test('game screen uses the white and blue player-card layout', () => { assert.match(html, /--blue:#2476d3/); assert.match(html, /player-dice-grid/); assert.match(html, /bottom-nav/); assert.match(html, /id="settings"/); });
 
-test('four distinct full-body character illustrations are embedded for player seats', () => {
-  for (const seat of [0,1,2,3]) assert.match(html, new RegExp('aria-label="(?:Red|Blue|Yellow|Green) player character"'));
-  assert.equal((html.match(/aria-label="(?:Red|Blue|Yellow|Green) player character"/g)||[]).length, 4);
-  assert.match(html, /\.player-avatar svg/);
+test('four full-body chibi character assets are assigned to the correct player seats', () => {
+  for (const name of ['red','blue','yellow','green']) {
+    assert.match(html, new RegExp('src="characters/'+name+'\\.svg"'));
+    const art = fs.readFileSync('www/characters/'+name+'.svg', 'utf8');
+    assert.match(art, /<svg[^>]+viewBox="0 0 180 220"/);
+    assert.match(art, /linearGradient/);
+    assert.match(art, /radialGradient/);
+    assert.match(art, /<ellipse/);
+    assert.match(art, /<path/);
+  }
+  assert.match(html, /id="playerDiceTop"/);
+  assert.match(html, /id="playerDiceBottom"/);
 });
 
 
@@ -129,12 +137,11 @@ test('local profile stats, match history and favorite player controls are persis
 test('sound volume control is persisted and applied to sound effects', () => { assert.match(html,/id="volume"/); assert.match(game,/saved\.volume=Number\(e\.target\.value\)/); assert.ok(game.includes('Math.min(100,Number(saved.volume)||0))/100')); });
 
 
-test('four player characters use shaded chibi SVG artwork with distinct color gradients', () => {
-  for (const name of ['Red','Blue','Green','Yellow']) {
-    const match = html.match(new RegExp('<svg viewBox="0 0 44 54" role="img" aria-label="'+name+' player character">([\\s\\S]*?)<\\/svg>'));
-    assert.ok(match, 'Missing '+name+' character');
-    assert.match(match[1], /linearGradient/);
-    assert.match(match[1], /radialGradient/);
-    assert.match(match[1], /ellipse/);
+test('all four character assets are separate full-body SVG illustrations', () => {
+  for (const name of ['red','blue','yellow','green']) {
+    const art = fs.readFileSync('www/characters/'+name+'.svg', 'utf8');
+    assert.match(art, /viewBox="0 0 180 220"/);
+    assert.match(art, /linearGradient/);
+    assert.match(art, /radialGradient/);
   }
 });
