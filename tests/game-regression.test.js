@@ -77,6 +77,7 @@ test('offline service worker precaches the game shell and cleans old caches', ()
   const worker = fs.readFileSync('www/sw.js', 'utf8');
   for (const asset of ['./index.html', './game.js', './manifest.webmanifest']) assert.ok(worker.includes(asset));
   assert.match(worker, /caches\.keys\(\)/);
+  assert.ok(worker.includes('pathname.match(/\\.(html|js|webmanifest|svg)$/)'), 'static asset cache regex must match file extensions');
   assert.match(html, /serviceWorker\.register\("\.\/sw\.js"\)/);
 });
 
