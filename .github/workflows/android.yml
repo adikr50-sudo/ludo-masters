@@ -35,7 +35,9 @@ jobs:
           sudo apt-get install -y librsvg2-bin
       - name: Install dependencies
         run: npm install
-      - name: Validate game
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Validate game and mobile browser behavior
         run: npm run check
       - name: Generate Android project
         run: npx cap add android
@@ -77,4 +79,12 @@ jobs:
           name: LUDO-MASTERS-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
+      - name: Upload real mobile browser screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUDO-MASTERS-browser-screenshot
+          path: artifacts/ludo-masters-mobile.png
+          if-no-files-found: ignore
           retention-days: 14
