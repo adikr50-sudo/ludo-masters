@@ -10,11 +10,14 @@ test('every JavaScript DOM lookup exists in the game page', () => {
   for (const id of ids) assert.match(html, new RegExp(`id=["']${id}["']`), 'Missing DOM element: ' + id);
 });
 
-test('game supports 2, 3 and 4 player seat configurations', () => {
+test('game supports 2, 3 and 4 player seat configurations plus matching CPU modes', () => {
   assert.match(game, /n===2\?\[0,2\]:n===3\?\[0,1,2\]:\[0,1,2,3\]/);
   assert.match(html, /data-count="2"/);
   assert.match(html, /data-count="3"/);
   assert.match(html, /data-count="4"/);
+  assert.match(html, /data-cpu-count="2"/);
+  assert.match(html, /data-cpu-count="3"/);
+  assert.match(game, /data-cpu-count/);
 });
 
 test('each player starts with four tokens and all four colors are defined', () => {
@@ -112,7 +115,7 @@ test('manifest and browser theme colors match the white-blue game interface', ()
 });
 test('service worker cache version is bumped for the updated interface', () => {
   const worker = fs.readFileSync('www/sw.js', 'utf8');
-  assert.match(worker, /ludo-masters-shell-v6/);
+  assert.match(worker, /ludo-masters-shell-v7/);
 });
 
 test('locked 3D gold logo appears in header, opening screen and app icon', () => { const logo=fs.readFileSync('www/icons/logo.svg','utf8'); const icon=fs.readFileSync('www/icons/icon.svg','utf8'); assert.match(logo,/LUDO/); assert.match(logo,/MASTERS/); assert.match(html,/src="icons\/logo\.svg"/); assert.match(icon,/MASTERS/); assert.match(fs.readFileSync('www/sw.js','utf8'),/icons\/logo\.svg/); });
