@@ -1,13 +1,12 @@
 # LUDO MASTERS
 
-A mobile-first 2D Ludo game built with HTML, SVG and JavaScript, packaged for Android using Capacitor.
+A mobile-first **2D** Ludo game built with HTML, SVG and JavaScript, packaged for Android using Capacitor.
 
 ## Current playable features
 
 - Local pass-and-play for 2, 3 or 4 players.
 - Human-versus-CPU matches with 2, 3 or 4 total seats.
 - Four tokens per player and four color-coded home areas.
-- Play against CPU opponents (four-player CPU match).
 - Dice roll animation, optional sound, legal-move highlighting and move hints.
 - Token capture, safe squares, exact-count finish and winner screen.
 - Bonus roll after a six, a capture, or reaching home.
@@ -22,7 +21,7 @@ Requirements: Node.js 22 or newer and npm.
 
 ```sh
 npm install
-npm test
+npx playwright install chromium
 npm run check
 ```
 
@@ -41,15 +40,17 @@ A debug APK is for testing. It is not a Play Store-ready signed release.
 
 ## Validation
 
-The automated Node test suite currently checks key source-level invariants and interface wiring, including player modes, token count, base entry, exact finish, safe-square/capture handling, three-six cancellation, bonus-turn conditions, winner condition, CPU wiring and required DOM elements.
+The workflow runs source-level regression tests and a real Chromium mobile-viewport smoke test. The browser test opens the app, checks the board rendering, verifies 2-seat and 3-seat CPU modes plus 4-player local mode, exercises sound settings and navigation, checks for uncaught browser errors, and captures a mobile screenshot artifact named `LUDO-MASTERS-browser-screenshot`.
 
-These are regression checks, not a replacement for full interactive gameplay testing on real devices. Manual testing is still required for touch interaction, visual layout, sound behavior and complete matches.
+These automated checks do not complete a full Ludo match and are not a replacement for interactive gameplay testing on physical Android devices.
 
 ## Not included yet
 
+- True 3D character models or a 3D-rendered board; current characters and board are 2D SVG artwork.
 - Online multiplayer, matchmaking, accounts or a server.
 - Play Store release signing and publishing.
 - Verified physical-device test coverage across Android versions and screen sizes.
+- Verified APK size target of 25 MB or more.
 
 ## Project links
 
