@@ -57,6 +57,11 @@ test('mobile browser smoke: game boots, match modes work, settings respond and s
 
   assert.equal(await page.title(), 'LUDO MASTERS');
   assert.equal(await page.locator('.player-card').count(), 4);
+  assert.equal(await page.locator('#playerDiceTop .player-card').count(), 2, 'two player cards should sit above the board');
+  assert.equal(await page.locator('#playerDiceBottom .player-card').count(), 2, 'two player cards should sit below the board');
+  assert.equal(await page.locator('.player-die').count(), 4, 'each player must have an individual die');
+  assert.deepEqual(await page.locator('.player-card img').evaluateAll(images => images.map(image => image.complete && image.naturalWidth > 0)), [true, true, true, true], 'all four full-body character illustrations must load');
+  assert.deepEqual(await page.locator('.player-card').evaluateAll(cards => cards.map(card => card.dataset.seat)), ['1', '0', '2', '3'], 'player cards must be arranged blue/red above and yellow/green below');
   assert.ok(await page.locator('#board').locator('>*').count() > 0, 'board should render SVG cells');
   assert.equal(await page.locator('#setup').isVisible(), true);
 
